@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Book Notes</title>
+</head>
+
+<body>
+
+<h2>Ajouter livre</h2>
+
+<input id="title" placeholder="Titre">
+<input id="note" placeholder="Note">
+
+<button onclick="addBook()">Ajouter</button>
+
+<h2>Liste livres</h2>
+
+<ul id="list"></ul>
+
+<script>
+
+async function addBook(){
+
+const title = document.getElementById("title").value
+const note = document.getElementById("note").value
+
+await fetch("http://localhost:3000/books",{
+
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({title,note})
+
+})
+
+loadBooks()
+
+}
+
+async function loadBooks(){
+
+const res = await fetch("http://localhost:3000/books")
+
+const data = await res.json()
+
+document.getElementById("list").innerHTML =
+
+data.map(b=>`<li>${b.title} - ${b.note}</li>`).join("")
+
+}
+
+loadBooks()
+
+</script>
+
+</body>
+
+</html>
